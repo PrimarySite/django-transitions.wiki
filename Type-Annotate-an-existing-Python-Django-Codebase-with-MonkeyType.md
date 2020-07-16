@@ -11,6 +11,7 @@ or Dropbox puts it like this: "If you aren’t using type checking in your large
 In addition to the above the tooling around type annotations is growing continuously and helps to keep your code DRY.
 There are libraries like [Desert](https://desert.readthedocs.io/en/latest/) or [Typical](https://python-typical.org/)
 to help with data validation, [Typeguard](https://github.com/agronholm/typeguard) or [strongtyping](https://github.com/FelixTheC/strongtyping) to check types at runtime,
+[sphinx-autodoc-typehints](https://github.com/agronholm/sphinx-autodoc-typehints) to help build documentation, 
 [Typer](https://typer.tiangolo.com/) to build CLIs,
 [FastAPI](https://fastapi.tiangolo.com/) a web framework for building APIs, 
 and even transpilers to compile your python code with [Mypy to Python C](https://github.com/python/mypy/tree/master/mypyc) or [Rust](https://medium.com/@konchunas/monkeytype-type-inference-for-transpiling-python-to-rust-64fa5a9eb966)
