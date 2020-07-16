@@ -14,7 +14,106 @@ As Dropbox describes in
 [Our journey to type checking 4 million lines of Python](https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of-python) it is quite daunting to type annotate an existing codebase. The article describes in depth how you can approach gradual improvements with type annotations to your codebase.
 
 # Enter MonkeyType
+What is MonkeyType and how to use it
 
-# Setup For a Django Project with Pytest
+# Setup For a Django Project with PyTest
+
+```
+mypy
+mypy-extensions
+MonkeyType
+pytest-monkeytype
+django-stubs
+djangorestframework-stubs
+```
+
+Create a `monkeytype_config.py` file: 
+```
+# collect type annotions with `py.test --monkeytype-output=/tmp/monkeytype.sqlite3`
+# `setenv MT_DB_PATH /tmp/monkeytype.sqlite3`
+# Standard Library
+import os
+from contextlib import contextmanager
+
+# 3rd-party
+from monkeytype.config import DefaultConfig
+
+
+class MonkeyConfig(DefaultConfig):
+    @contextmanager
+    def cli_context(self, command):
+        os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myproject.settings")
+        import django
+
+        django.setup()
+        yield
+
+
+CONFIG = MonkeyConfig()
+```
+
+
+Configure mypy with `mypy.ini`
+```
+[mypy]
+disallow_any_generics = True
+disallow_untyped_calls = True
+disallow_untyped_defs = True
+disallow_untyped_decorators = True
+ignore_errors = False
+ignore_missing_imports = True
+implicit_reexport = False
+strict_optional = True
+strict_equality = True
+no_implicit_optional = True
+warn_unused_ignores = True
+warn_redundant_casts = True
+warn_unused_configs = True
+warn_unreachable = True
+warn_no_return = True
+warn_return_any = True
+
+plugins =
+    mypy_django_plugin.main,
+    mypy_drf_plugin.main
+
+[mypy.plugins.django-stubs]
+django_settings_module = "myproject.settings"
+
+[mypy-accounts.tests.*]
+ignore_errors = True
+
+[mypy-api_client.tests.*]
+ignore_errors = True
+
+[mypy-core_app.tests.*]
+ignore_errors = True
+
+[mypy-core_app.management.*]
+ignore_errors = True
+
+[mypy-core_app.migrations.*]
+ignore_errors = True
+
+# yet to be annoted:
+[mypy-myproject.*]
+ignore_errors = True
+
+#External libraries without type annotation
+[mypy-celery.*]
+ignore_missing_imports = True
+
+[mypy-django_extensions.*]
+ignore_missing_imports = True
+
+```
 
 # Little Helpers
+
+```
+flake8-annotations-complexity
+flake8-annotations
+flake8-annotations-coverage
+flake8-type-annotations
+
+```
