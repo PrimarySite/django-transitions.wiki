@@ -14,10 +14,20 @@ As Dropbox describes in
 [Our journey to type checking 4 million lines of Python](https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of-python) it is quite daunting to type annotate an existing codebase. The article describes in depth how you can approach gradual improvements with type annotations to your codebase.
 
 # Enter MonkeyType
-What is MonkeyType and how to use it
 
-# Setup For a Django Project with PyTest
+But why do I have to write my annotations manually? After all Python knows what type a Variable is at runtime. 
+The folks at Instagram thought the same and created MonkeyType. 
+There is also a similar project [PyAnnotate](https://github.com/dropbox/pyannotate) created by Dropbox.
 
+[MonkeyType](https://monkeytype.readthedocs.io/en/stable/) collects runtime types of function arguments and return values, and can automatically generate stub files or even add draft type annotations directly to your Python code based on the types collected at runtime.
+
+Have a look at the  [Introduction to MonkeyType](https://instagram-engineering.com/let-your-code-type-hint-itself-introducing-open-source-monkeytype-a855c7284881) for an overview of its functionality
+
+# Setup MonkeyType For a Django Project with PyTest
+
+While you can run MonkeyType in a production like environment and get real world data on how you code is called,
+the most common use case is probably to get this data out of test runs. 
+Install the required dependencies by creating a file `monkeytype.txt` with the contents
 ```
 mypy
 mypy-extensions
@@ -26,6 +36,8 @@ pytest-monkeytype
 django-stubs
 djangorestframework-stubs
 ```
+and install the dependencies with `pip install -r monkeytype.txt`
+
 
 Create a `monkeytype_config.py` file: 
 ```
