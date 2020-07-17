@@ -49,41 +49,7 @@ djangorestframework-stubs
 ```
 and install the dependencies with `pip install -r monkeytype.txt`
 
-
-Create a `monkeytype_config.py` file: 
-```
-# Standard Library
-import os
-from contextlib import contextmanager
-
-# 3rd-party
-from monkeytype.config import DefaultConfig
-
-
-class MonkeyConfig(DefaultConfig):
-    @contextmanager
-    def cli_context(self, command):
-        os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myproject.settings")
-        import django
-
-        django.setup()
-        yield
-
-
-CONFIG = MonkeyConfig()
-```
-Change the `DJANGO_SETTINGS_MODULE` to the one that is used in tests.
-Now you can run your tests as usual and MonkeyType will collect runtime types of function arguments and return values.
-By default, this will dump call traces into a SQLite database in the file `monkeytype.sqlite3` in the current working directory. 
-
-If for any reason (NFS) `sqllite` cannot use the working directory you can instruct MonkeyType to use another location with
-e.g. `pytest --monkeytype-output=/tmp/monkeytype.sqlite3` and `export MT_DB_PATH /tmp/monkeytype.sqlite3` on Bash, 
-or `setenv MT_DB_PATH /tmp/monkeytype.sqlite3` on C Shell.  
-
-You can then use the monkeytype command to generate a stub file for a module, or apply the type annotations directly to your code.
-
-
-Configure mypy with `mypy.ini`
+Configure mypy with `mypy.ini` e.g.
 ```
 [mypy]
 disallow_any_generics = True
@@ -135,8 +101,41 @@ ignore_missing_imports = True
 
 [mypy-django_extensions.*]
 ignore_missing_imports = True
-
 ```
+
+
+Create a `monkeytype_config.py` file: 
+```
+# Standard Library
+import os
+from contextlib import contextmanager
+
+# 3rd-party
+from monkeytype.config import DefaultConfig
+
+
+class MonkeyConfig(DefaultConfig):
+    @contextmanager
+    def cli_context(self, command):
+        os.environ.setdefault("DJANGO_SETTINGS_MODULE", "myproject.settings")
+        import django
+
+        django.setup()
+        yield
+
+
+CONFIG = MonkeyConfig()
+```
+Change the `DJANGO_SETTINGS_MODULE` to the one that is used in tests.
+Now you can run your tests as usual and MonkeyType will collect runtime types of function arguments and return values.
+By default, this will dump call traces into a SQLite database in the file `monkeytype.sqlite3` in the current working directory. 
+
+If for any reason (NFS) SQLite cannot use the working directory you can instruct MonkeyType to use another location with
+e.g. `pytest --monkeytype-output=/tmp/monkeytype.sqlite3` and `export MT_DB_PATH /tmp/monkeytype.sqlite3` on Bash, 
+or `setenv MT_DB_PATH /tmp/monkeytype.sqlite3` on C Shell.  
+
+You can then use the monkeytype command to generate a stub file for a module, or apply the type annotations directly to your code.
+
 
 # Little Helpers
 
