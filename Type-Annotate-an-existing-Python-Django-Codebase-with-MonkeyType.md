@@ -1,4 +1,3 @@
-
 # Why Add Types?
 
 There has been quite a buzz around type annotations in the recent past, so you may ask yourself if type checking is something you should do.
@@ -14,7 +13,8 @@ to help with data validation, [Typeguard](https://github.com/agronholm/typeguard
 [sphinx-autodoc-typehints](https://github.com/agronholm/sphinx-autodoc-typehints) to help build documentation, 
 [Typer](https://typer.tiangolo.com/) to build CLIs,
 [FastAPI](https://fastapi.tiangolo.com/) a web framework for building APIs, 
-and even transpilers to compile your python code with [Mypy to Python C](https://github.com/python/mypy/tree/master/mypyc) or [Rust](https://medium.com/@konchunas/monkeytype-type-inference-for-transpiling-python-to-rust-64fa5a9eb966)
+and even transpilers to compile your python code with [Mypy to Python C](https://github.com/python/mypy/tree/master/mypyc) 
+or [Rust](https://medium.com/@konchunas/monkeytype-type-inference-for-transpiling-python-to-rust-64fa5a9eb966)
 
 # Do Not Let Legacy Code Become Technical Debt
 
@@ -31,7 +31,7 @@ There is also a similar project [PyAnnotate](https://github.com/dropbox/pyannota
 
 Have a look at the  [Introduction to MonkeyType](https://instagram-engineering.com/let-your-code-type-hint-itself-introducing-open-source-monkeytype-a855c7284881) for an overview of its functionality
 
-# Setup MonkeyType For a Django Project with PyTest
+# Setup MonkeyType For a Django Project With PyTest
 
 While you can run MonkeyType in a production like environment and get real world data on how you code is called,
 the most common use case is probably to get this data out of test runs. 
@@ -134,8 +134,14 @@ If for any reason (NFS) SQLite cannot use the working directory you can instruct
 e.g. `pytest --monkeytype-output=/tmp/monkeytype.sqlite3` and `export MT_DB_PATH /tmp/monkeytype.sqlite3` on Bash, 
 or `setenv MT_DB_PATH /tmp/monkeytype.sqlite3` on C Shell.  
 
-You can then use the monkeytype command to generate a stub file for a module, or apply the type annotations directly to your code.
+Check which modules MonkeyType has collected infomation for with `monkeytype list-modules`.
 
+You can then use the `monkeytype stub some.module` command to generate a stub file for a module, 
+or apply the type annotations directly to your code with `monkeytype apply some.module`.
+
+Remember that MonkeyType’s annotations are an informative first draft, to be checked and corrected by a developer.
+Start with small modules that have few (or even better no) dependencies on other parts of your code, apply the types,
+check the correctness of the annotations with `mypy some/module.py` fix the typing information, and move on to the next module.
 
 # Little Helpers
 
