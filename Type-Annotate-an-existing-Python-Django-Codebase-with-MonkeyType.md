@@ -145,10 +145,14 @@ check the correctness of the annotations with `mypy some/module.py` fix the typi
 
 # Little Helpers
 
-```
-flake8-annotations-complexity
-flake8-annotations
-flake8-annotations-coverage
-flake8-type-annotations
+You will want to keep your type information clean, readable and consistent. To achieve this there
+are some plugins for flake8.
 
-```
+[flake8-annotations-complexity](https://pypi.org/project/flake8-annotations-complexity/) reports on too complex, hard to read type annotations. Complex type annotations often means bad annotation usage, wrong code decomposition or improper data structure choice. 
+
+[flake8-annotations-coverage](https://pypi.org/project/flake8-annotations-coverage/) reports on files with a lot of code without type annotations. This is mostly useful when you add type annotations to existing large codebase and want to know if new code in annotated modules is annotated.
+
+[flake8-type-annotations](https://pypi.org/project/flake8-type-annotations/) is used to validate type annotations syntax as it was originally proposed 
+
+[flake8-annotations](https://pypi.org/project/flake8-annotations/) detects the absence of function annotations.
+What this won't do: Check variable annotations respect stub files, or replace mypy.
