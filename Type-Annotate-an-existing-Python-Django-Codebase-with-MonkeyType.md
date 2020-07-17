@@ -35,6 +35,9 @@ Have a look at the  [Introduction to MonkeyType](https://instagram-engineering.c
 
 While you can run MonkeyType in a production like environment and get real world data on how you code is called,
 the most common use case is probably to get this data out of test runs. 
+If you do not use pytest with django [Testing Your Django App With Pytest](https://djangostars.com/blog/django-pytest-testing/)
+should get you started.
+
 Install the required dependencies by creating a file `monkeytype.txt` with the contents
 ```
 mypy
@@ -49,8 +52,6 @@ and install the dependencies with `pip install -r monkeytype.txt`
 
 Create a `monkeytype_config.py` file: 
 ```
-# collect type annotions with `py.test --monkeytype-output=/tmp/monkeytype.sqlite3`
-# `setenv MT_DB_PATH /tmp/monkeytype.sqlite3`
 # Standard Library
 import os
 from contextlib import contextmanager
@@ -71,6 +72,15 @@ class MonkeyConfig(DefaultConfig):
 
 CONFIG = MonkeyConfig()
 ```
+Change the `DJANGO_SETTINGS_MODULE` to the one that is used in tests.
+Now you can run your tests as usual and MonkeyType will collect runtime types of function arguments and return values.
+By default, this will dump call traces into a SQLite database in the file `monkeytype.sqlite3` in the current working directory. 
+
+If for any reason (NFS) `sqllite` cannot use the working directory you can instruct MonkeyType to use another location with
+e.g. `pytest --monkeytype-output=/tmp/monkeytype.sqlite3` and `export MT_DB_PATH /tmp/monkeytype.sqlite3` on Bash, 
+or `setenv MT_DB_PATH /tmp/monkeytype.sqlite3` on C Shell.  
+
+You can then use the monkeytype command to generate a stub file for a module, or apply the type annotations directly to your code.
 
 
 Configure mypy with `mypy.ini`
